@@ -5,7 +5,7 @@ I will provide you with the entire output of the code which is acquired here - s
 https://github.com/goobz22/goobs-repo/blob/production/src/components/Button/index.tsx
 
 Lets keep it simple by looking at these components in context to the interface provided to them in buttons case that is
-
+`
 export interface CustomButtonProps
   extends Omit<ButtonProps, 'color' | 'variant'> {
   text?: string
@@ -25,5 +25,6 @@ export interface CustomButtonProps
   formname?: string
   name?: string
 }
+`
 
 We use these props in the following manner
