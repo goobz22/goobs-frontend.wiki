@@ -1,1 +1,0 @@
-This is a placeholder area for the component for now going to get this done before v.8 is pushed out
