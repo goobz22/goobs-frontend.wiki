@@ -1,41 +1,189 @@
-Lets start with a review of the button code
+# Button Component
 
-I will provide you with the entire output of the code which is acquired here - src/components/Button/index.tsx
+The Button component in goobs-frontend is a customizable button that supports various styles, icons, and configurations. It's built on top of Material-UI's Button component and offers additional features and customization options.
 
-https://github.com/goobz22/goobs-repo/blob/production/src/components/Button/index.tsx
+## Importing the Component
 
-Lets keep it simple by looking at these components in context to the interface provided to them in buttons case that is
+To use the Button component in your project, import it from the goobs-frontend package:
 
-*   text: string
-*   backgroundcolor: string
-*   outlinecolor: string
-*   fontcolor: string
-*   fontlocation: Alignment
-*   fontvariant: keyof TypographyPropsVariantOverrides
-*   icon: React.ReactNode | false
-*   iconcolor: string
-*   iconsize: string
-*   iconlocation: 'left' | 'top' | 'right'
-*   variant: 'text' | 'outlined' | 'contained'
-*   onClick: () => void
-*   helperfooter: HelperFooterMessage
-*   width: string
-*   formname: string
-*   name: string
+```typescript
+import { CustomButton } from 'goobs-frontend';
+```
 
-I tried to set the naming convention of these props as logically as possible but here is an explanation of each of them either way
+## Basic Usage
 
-* text is used when you need to pass text to the button 
-* backgroundcolor is the color passed to button for the background of the contained button variant
-* outlinecolor is the color passed to the outline of the button for the outlined button variant
-* fontcolor is the color of the font of used for text
-* fontlocation controls the alignment of the font within the button and has left, right and center capabilities
-* icon allows you to upload an icon to the button for use with or without text
-* iconcolor lets you set the color of that icon
-* iconsize lets you set the size of that icon
-* iconlocation lets you set the location of that icon within the button
-* variant has three different options - text, outlined, and contained. text is a button without an outline or background. outlined is an outlined button with no background and contained is a button with a background.
-* onClick allows you to pass the functionality for the button in the case of the user clicking the button. also other ways to do this with submit and form submission which will be further detailed in this documentation eventually
-* helperfooter works in conjunction with styledcomponent it provides a way to do formvalidation and pass success/error status and messages to the button to make an error appear and you can prevent an onClick from being possible based on the appearance of said error
-* width allows you to set the width of the button via percentage or px
-* formname and name are used with helperfooter as unique identifiers
+Here's a basic example of how to use the Button component:
+
+```tsx
+import React from 'react';
+import { CustomButton } from 'goobs-frontend';
+
+const ButtonExample: React.FC = () => {
+  return (
+    <CustomButton
+      text="Click me"
+      variant="contained"
+      fontcolor="white"
+      backgroundcolor="black"
+      onClick={() => console.log('Button clicked')}
+    />
+  );
+};
+
+export default ButtonExample;
+```
+
+## Props
+
+The CustomButton component extends the Material-UI ButtonProps and adds several custom props:
+
+- `text`: string - The text to display on the button.
+- `backgroundcolor`: string - The background color of the button.
+- `fontcolor`: string - The color of the button text.
+- `fontvariant`: 'merriparagraph' | 'merrihelperfooter' - The font variant to use for the button text.
+- `width`: string - The width of the button.
+- `disableButton`: 'true' | 'false' - Whether the button should be disabled.
+- `icon`: React.ReactNode - An icon to display on the button.
+- `iconcolor`: string - The color of the icon.
+- `iconsize`: string - The size of the icon.
+- `iconlocation`: 'left' | 'right' | 'above' - The position of the icon relative to the text.
+- `fontlocation`: 'left' | 'center' | 'right' - The alignment of the text within the button.
+
+Additionally, it supports all standard Material-UI Button props such as `variant`, `size`, `fullWidth`, etc.
+
+## Styling
+
+You can customize the appearance of the Button component using the provided props or the `sx` prop for more advanced styling. Here's an example of custom styling:
+
+```tsx
+import React from 'react';
+import { CustomButton } from 'goobs-frontend';
+import { SendIcon } from '@mui/icons-material';
+
+const StyledButtonExample: React.FC = () => {
+  return (
+    <CustomButton
+      text="Send"
+      variant="contained"
+      fontcolor="white"
+      backgroundcolor="#4CAF50"
+      icon={<SendIcon />}
+      iconcolor="white"
+      iconsize="20px"
+      iconlocation="right"
+      width="200px"
+      sx={{
+        borderRadius: '25px',
+        '&:hover': {
+          backgroundColor: '#45a049',
+        },
+      }}
+      onClick={() => console.log('Send button clicked')}
+    />
+  );
+};
+
+export default StyledButtonExample;
+```
+
+## Advanced Usage
+
+### Button with Icon
+
+You can easily add icons to your buttons and control their position:
+
+```tsx
+import React from 'react';
+import { CustomButton } from 'goobs-frontend';
+import { ShoppingCartIcon } from '@mui/icons-material';
+
+const IconButtonExample: React.FC = () => {
+  return (
+    <>
+      <CustomButton
+        text="Add to Cart"
+        variant="contained"
+        icon={<ShoppingCartIcon />}
+        iconlocation="left"
+        fontcolor="white"
+        backgroundcolor="#3f51b5"
+      />
+      <CustomButton
+        text="Settings"
+        variant="outlined"
+        icon={<SettingsIcon />}
+        iconlocation="above"
+        fontcolor="#3f51b5"
+        backgroundcolor="transparent"
+      />
+    </>
+  );
+};
+
+export default IconButtonExample;
+```
+
+### Disabled Button
+
+You can disable a button using the `disableButton` prop:
+
+```tsx
+import React from 'react';
+import { CustomButton } from 'goobs-frontend';
+
+const DisabledButtonExample: React.FC = () => {
+  return (
+    <CustomButton
+      text="Disabled Button"
+      variant="contained"
+      disableButton="true"
+      fontcolor="white"
+      backgroundcolor="grey"
+    />
+  );
+};
+
+export default DisabledButtonExample;
+```
+
+### Full Width Button
+
+You can create a full-width button by setting the `width` prop to '100%':
+
+```tsx
+import React from 'react';
+import { CustomButton } from 'goobs-frontend';
+
+const FullWidthButtonExample: React.FC = () => {
+  return (
+    <CustomButton
+      text="Full Width Button"
+      variant="contained"
+      fontcolor="white"
+      backgroundcolor="#2196F3"
+      width="100%"
+    />
+  );
+};
+
+export default FullWidthButtonExample;
+```
+
+## Accessibility
+
+The Button component inherits accessibility features from Material-UI's Button component. It's important to provide meaningful text for screen readers, either through the `text` prop or an `aria-label` if the button only contains an icon.
+
+## Best Practices
+
+1. Use clear and concise text for button labels.
+2. Choose appropriate colors for good contrast and readability.
+3. Use icons thoughtfully to enhance understanding without cluttering the interface.
+4. Ensure that disabled buttons are visually distinct and their state is clear to users.
+5. Use consistent button styles throughout your application for a cohesive user experience.
+6. Consider using different button variants (contained, outlined, text) to indicate different levels of importance or types of actions.
+
+## Performance Considerations
+
+The CustomButton component uses React.memo internally to optimize re-renders. It will only re-render if its props change. This can help improve performance in applications with many buttons or frequent state changes.
+
+By leveraging these features and following the best practices, you can create effective and visually appealing buttons in your goobs-frontend projects that enhance user interaction and maintain consistency across your application.
